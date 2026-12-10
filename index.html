@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142d26">
+<meta name="description" content="Your personal home workout and stretching companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>My Fitness</title>
+<style>
+:root{--green:#173b2e;--green2:#236044;--mint:#e8f3ec;--bg:#f5f7f5;--ink:#17231d;--muted:#66736b;--line:#e1e8e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:24px 18px 20px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:1.5px;font-size:13px}.pill{font-size:11px;background:#315b47;padding:6px 10px;border-radius:20px}
+h1{font-size:29px;margin:18px 0 5px}header p{color:#d5e6da;margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.stat{background:#254a38;padding:13px;border-radius:14px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:#d5e6da}
+nav{display:flex;gap:7px;padding:12px 12px 4px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{flex:1;border:0;border-radius:12px;padding:11px 5px;background:#e8ede9;color:#425148;font-weight:700;font-size:13px}
+nav button.active{background:var(--green2);color:white}
+main{padding:12px;max-width:720px;margin:auto}.panel{display:none}.panel.active{display:block}
+h2{font-size:20px;margin:10px 2px 4px}.sub{color:var(--muted);font-size:13px;margin:0 2px 14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #142d2608}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.card h3{margin:0;font-size:16px}.meta{color:var(--muted);font-size:12px;margin-top:4px}
+.check{width:23px;height:23px;accent-color:var(--green2);flex-shrink:0}
+.details{color:#46544b;font-size:14px;line-height:1.5;margin:10px 0 0}
+.smallbtn,.primary,.reset{border:0;border-radius:11px;padding:10px 13px;font-weight:700;cursor:pointer}
+.smallbtn{background:#edf3ee;color:var(--green2);margin-top:9px}.primary{background:var(--green2);color:white;width:100%;padding:13px;margin-top:12px}.reset{background:#f1f3f1;color:#4b5850;width:100%;margin-top:10px}
+.progress{height:9px;background:#e7ece8;border-radius:20px;overflow:hidden;margin:10px 0 15px}.bar{height:100%;background:#26945c;width:0%;transition:width .2s}
+.day{display:flex;gap:12px;align-items:flex-start}.day input{margin-top:4px}.day strong{display:block}.day p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+.note{background:#fff8e9;border:1px solid #f0dfb9;border-radius:14px;padding:13px;color:#66502b;font-size:13px;line-height:1.5;margin:14px 0}
+footer{text-align:center;color:#77837b;font-size:11px;padding:22px 12px 35px}
+.timer{font-size:30px;font-weight:800;text-align:center;padding:10px;color:var(--green)}
+@media(min-width:600px){header{padding:28px max(24px,calc((100% - 680px)/2)) 24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">MY FITNESS</div><div class="pill">YOUR HOME PLAN</div></div>
+ <h1>Stronger every day.</h1><p>Simple workouts. Better stamina. Healthy movement.</p>
+ <div class="stats">
+  <div class="stat"><b id="stretchStat">0/11</b><span>Today's stretches</span></div>
+  <div class="stat"><b id="workoutStat">0/7</b><span>Weekly sessions checked</span></div>
+ </div>
+</header>
+<nav>
+ <button class="active" data-tab="stretch">Stretch</button>
+ <button data-tab="workout">Workouts</button>
+ <button data-tab="progress">Progress</button>
+</nav>
+<main>
+<section id="stretch" class="panel active">
+ <h2>Daily full-body stretches</h2><p class="sub">Move gently and never force a stretch. Tick each one when finished.</p>
+ <div class="progress"><div class="bar" id="stretchBar"></div></div>
+ <div id="stretchList"></div>
+ <button class="reset" id="resetStretch">Reset today's stretches</button>
+</section>
+<section id="workout" class="panel">
+ <h2>Your weekly workout</h2><p class="sub">Bodyweight only · Around 30 minutes per session, including warm-up and cool-down.</p>
+ <div id="workoutList"></div>
+ <div class="note"><b>Neck training:</b> keep it gentle and pain-free. Do not use neck bridges, weights, or forceful resistance. Given your previously mentioned ongoing lower-back discomfort, avoid movements that aggravate it and arrange a GP or physiotherapy assessment before progressing.</div>
+ <button class="reset" id="resetWorkout">Reset weekly checklist</button>
+</section>
+<section id="progress" class="panel">
+ <h2>Your progress</h2><p class="sub">Your checkmarks are saved on this device.</p>
+ <div class="card"><div class="cardhead"><h3>Stretching today</h3><strong id="stretchPercent">0%</strong></div><div class="progress"><div class="bar" id="stretchBar2"></div></div></div>
+ <div class="card"><div class="cardhead"><h3>Weekly workouts</h3><strong id="workoutPercent">0/7</strong></div><div class="progress"><div class="bar" id="workoutBar"></div></div></div>
+ <button class="reset" id="resetAll">Reset all progress</button>
+ <div class="note">Progress is stored locally in this browser. It does not sync between devices or browsers.</div>
+</section>
+</main>
+<footer>MY FITNESS · No equipment required · Build consistency safely</footer>
+<script>
+const stretches=[
+ ["Neck side stretch","20 seconds each side","Gently tilt your ear towards your shoulder. Keep shoulders relaxed; do not pull your head."],
+ ["Shoulder stretch","20 seconds each arm","Bring one arm across your chest and gently hold it with the other arm."],
+ ["Chest stretch","30 seconds","Use a doorway: rest your forearm against the frame and gently turn away, staying comfortable."],
+ ["Triceps stretch","20 seconds each arm","Raise one arm overhead, bend the elbow and gently stretch. Do not force the shoulder."],
+ ["Cat-cow","8 slow repetitions","On hands and knees, gently round and relax your back within a comfortable range."],
+ ["Pelvic tilts","10 repetitions","Lie on your back with knees bent. Gently tilt your pelvis; keep the movement small and pain-free."],
+ ["Hip flexor stretch","20 seconds each side","Use a supported half-kneeling position and gently shift hips forward without arching your back."],
+ ["Figure-four glute stretch","20 seconds each side","Lie on your back, cross one ankle over the opposite thigh and only draw in as far as comfortable."],
+ ["Hamstring stretch","20 seconds each side","Lie on your back and gently raise one leg. Keep the other knee bent if that is more comfortable."],
+ ["Quad stretch","20 seconds each side","Hold your ankle behind you with support if needed. Keep knees close and avoid arching your back."],
+ ["Calf stretch","20 seconds each side","Face a wall, step one foot back and keep that heel on the floor."]
+];
+const workouts=[
+ ["Monday","Cardio endurance","5-min warm-up; 4 rounds of 40 sec each: jumping jacks (or step jacks), high knees (or marching), mountain climbers (or standing knee drives), jogging on the spot. Rest 20 sec between moves; cool down."],
+ ["Tuesday","Strength + posture","Squats 3×10–15; push-ups 3×6–12; reverse lunges 2×8 each leg; glute bridges 2×10–12; shoulder-blade squeezes 2×12; gentle chin tucks 2×8."],
+ ["Wednesday","Active recovery","Easy walk for 20 minutes and gentle mobility. Keep the pace comfortable."],
+ ["Thursday","Speed and stamina","5-min warm-up; 4 rounds of 40 sec each: fast feet (or quick marching), skaters (or side steps), shadow boxing, jogging on the spot. Rest 20 sec between moves; cool down."],
+ ["Friday","Full body + posture","Squats 3×10–15; wall or floor push-ups 3×6–12; reverse lunges 2×8 each leg; bird dogs 2×8 each side; gentle chin tucks 2×8."],
+ ["Saturday","Optional activity","Enjoy an easy-to-moderate walk, cycling or football. Stop before you become exhausted."],
+ ["Sunday","Rest","Take a rest day. Gentle walking is optional."]
+];
+const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+let stretchDone=read("mf_stretches",[]);
+let workoutDone=read("mf_workouts",[]);
+function save(){localStorage.setItem("mf_stretches",JSON.stringify(stretchDone));localStorage.setItem("mf_workouts",JSON.stringify(workoutDone));renderStats()}
+function renderStats(){
+ const n=stretchDone.length,w=workoutDone.length,p=Math.round(n/stretches.length*100);
+ document.getElementById("stretchStat").textContent=n+"/"+stretches.length;
+ document.getElementById("workoutStat").textContent=w+"/7";
+ document.getElementById("stretchPercent").textContent=p+"%";
+ document.getElementById("workoutPercent").textContent=w+"/7";
+ ["stretchBar","stretchBar2"].forEach(id=>document.getElementById(id).style.width=p+"%");
+ document.getElementById("workoutBar").style.width=(w/7*100)+"%";
+}
+function render(){
+ document.getElementById("stretchList").innerHTML=stretches.map((s,i)=>`<article class="card"><div class="cardhead"><div><h3>${s[0]}</h3><div class="meta">${s[1]}</div></div><input class="check" type="checkbox" aria-label="Mark ${s[0]} complete" data-stretch="${i}" ${stretchDone.includes(i)?"checked":""}></div><p class="details">${s[2]}</p></article>`).join("");
+ document.getElementById("workoutList").innerHTML=workouts.map((w,i)=>`<article class="card day"><input class="check" type="checkbox" aria-label="Mark ${w[0]} complete" data-workout="${i}" ${workoutDone.includes(i)?"checked":""}><div><strong>${w[0]} · ${w[1]}</strong><p>${w[2]}</p></div></article>`).join("");
+ document.querySelectorAll("[data-stretch]").forEach(el=>el.addEventListener("change",e=>{let i=+e.target.dataset.stretch;stretchDone=e.target.checked?[...stretchDone,i]:stretchDone.filter(x=>x!==i);save()}));
+ document.querySelectorAll("[data-workout]").forEach(el=>el.addEventListener("change",e=>{let i=+e.target.dataset.workout;workoutDone=e.target.checked?[...workoutDone,i]:workoutDone.filter(x=>x!==i);save()}));
+ renderStats();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab))}));
+document.getElementById("resetStretch").onclick=()=>{stretchDone=[];save();render()};
+document.getElementById("resetWorkout").onclick=()=>{workoutDone=[];save();render()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Reset all your progress?")){stretchDone=[];workoutDone=[];save();render()}};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
